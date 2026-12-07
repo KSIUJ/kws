@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Nowy push do tej samej gałęzi/PR anuluje poprzedni, niedokończony przebieg.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Nazwy jobów (lint, test, docker) są wymaganymi checkami w rulesecie main.
+# Zmiana nazwy joba = trzeba zaktualizować ruleset.
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # brak ruchomego tagu v10
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    # Testy na tym samym Postgresie co produkcja, nie na SQLite.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: kws
+          POSTGRES_USER: kws
+          POSTGRES_PASSWORD: kws
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kws -d kws"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DJANGO_DEBUG: "0"
+      # Django (check --deploy) wymaga min. 50 znaków i 5 różnych.
+      DJANGO_SECRET_KEY: ci-only-not-a-secret-0123456789-abcdefghijklmnopqrstuvwxyz
+      DJANGO_ALLOWED_HOSTS: kws.ksi.sh
+      DATABASE_URL: postgres://kws:kws@localhost:5432/kws
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # brak ruchomego tagu v10
+      - run: uv sync --locked
+      - name: Brakujące migracje
+        run: uv run manage.py makemigrations --check --dry-run
+      - name: Kontrola ustawień produkcyjnych
+        run: uv run manage.py check --deploy --fail-level WARNING
+      - name: Testy
+        run: uv run manage.py test --verbosity 2
+
+  docker:
+    runs-on: ubuntu-latest
+    # Buduje obraz produkcyjny i uruchamia compose.prod.yml jak na serwerze:
+    # sprawdza Dockerfile, migracje na czystym Postgresie i /healthz.
+    steps:
+      - uses: actions/checkout@v7
+      - name: .env jak na serwerze
+        run: |
+          {
+            echo "COMPOSE_FILE=compose.prod.yml"
+            echo "DJANGO_SECRET_KEY=$(openssl rand -base64 48 | tr -d '\n')"
+            echo "DJANGO_DEBUG=0"
+            echo "DJANGO_ALLOWED_HOSTS=kws.ksi.sh"
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 32)"
+          } > .env
+      - run: docker compose build
+      - name: Start i healthcheck
+        run: docker compose up -d --wait --wait-timeout 120
+      - run: curl --fail --silent --show-error http://127.0.0.1:3000/healthz
+      - name: Logi (przy błędzie)
+        if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down -v

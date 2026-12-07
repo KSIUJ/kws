@@ -102,8 +102,8 @@ for var in DJANGO_SECRET_KEY DJANGO_ALLOWED_HOSTS POSTGRES_PASSWORD; do
 done
 
 secret="$(env_value DJANGO_SECRET_KEY)"
-if [[ "$secret" == "zmien-mnie" || ${#secret} -lt 40 ]]; then
-  echo "BŁĄD: DJANGO_SECRET_KEY z .env.example albo krótszy niż 40 znaków (openssl rand -base64 48)" >&2; missing=1
+if [[ "$secret" == "zmien-mnie" || ${#secret} -lt 50 ]]; then
+  echo "BŁĄD: DJANGO_SECRET_KEY z .env.example albo krótszy niż 50 znaków (openssl rand -base64 48)" >&2; missing=1
 fi
 pg="$(env_value POSTGRES_PASSWORD)"
 if [[ "$pg" == "zmien-mnie" || ${#pg} -lt 24 ]]; then
