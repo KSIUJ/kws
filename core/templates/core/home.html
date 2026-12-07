@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KWS — KSI Web Services</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.5; }
+    code { background: #f2f2f2; padding: .1rem .3rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>KWS — KSI Web Services</h1>
+  <p>Hosting stron statycznych dla członków KSI. Aplikacja działa.</p>
+  <ul>
+    <li><a href="{% url 'admin:index' %}">Panel admina</a></li>
+    <li><a href="{% url 'healthz' %}">Healthcheck</a> (<code>/healthz</code>)</li>
+  </ul>
+</body>
+</html>

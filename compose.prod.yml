@@ -1,0 +1,40 @@
+# Środowisko PRODUKCYJNE (VM-ka ksi.kws, /opt/kws). Lokalnie używaj compose.yml.
+# Na serwerze /opt/kws/.env ustawia COMPOSE_FILE=compose.prod.yml, więc zwykłe
+# `docker compose ...` w /opt/kws zawsze trafia w ten plik.
+name: kws
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: kws-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kws
+      POSTGRES_USER: kws
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ustaw POSTGRES_PASSWORD w .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kws -d kws"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # Bez portów na hoście: baza jest dostępna tylko z sieci compose.
+
+  web:
+    build: .
+    image: ksi/kws:latest
+    container_name: kws
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://kws:${POSTGRES_PASSWORD}@db:5432/kws
+    # Konwencja KSI: tylko loopback, ruch z zewnątrz przez nginx na VM-ce.
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

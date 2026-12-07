@@ -1,0 +1,48 @@
+# Środowisko LOKALNE. Działa bez .env:
+#
+#   docker compose up --build                                   # http://127.0.0.1:3000/admin  (admin / admin)
+#   docker compose -f compose.yml -f compose.debug.yml up --build   # hot reload + debugger
+#
+# Serwer używa compose.prod.yml (COMPOSE_FILE=compose.prod.yml w /opt/kws/.env).
+# Hasła poniżej są jawne i służą tylko do pracy lokalnej.
+name: kws
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: kws-db
+    environment:
+      POSTGRES_DB: kws
+      POSTGRES_USER: kws
+      POSTGRES_PASSWORD: kws
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kws -d kws"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: .
+    image: ksi/kws:local
+    container_name: kws
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: local-dev-only-not-a-secret
+      DATABASE_URL: postgres://kws:kws@db:5432/kws
+      DJANGO_SUPERUSER_USERNAME: admin
+      DJANGO_SUPERUSER_PASSWORD: admin
+      DJANGO_SUPERUSER_EMAIL: admin@localhost
+    # Opcjonalne lokalne nadpisania (np. DJANGO_LOG_LEVEL=DEBUG) w .env.
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

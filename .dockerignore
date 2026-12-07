@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+.env
+.env.*
+!.env.example
+state/
+staticfiles/
+**/__pycache__
+**/*.pyc
+.ruff_cache
+scripts/
+.vscode
+compose*.yml

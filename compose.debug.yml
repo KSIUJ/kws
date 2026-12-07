@@ -1,0 +1,26 @@
+# Tryb DEBUG, nakładany na compose.yml:
+#
+#   docker compose -f compose.yml -f compose.debug.yml up --build
+#
+# Co zmienia względem compose.yml:
+#   - obraz z etapu `dev` (zależności z grupy dev, m.in. debugpy),
+#   - kod zamontowany z hosta + runserver: zmiany w plikach przeładowują serwer,
+#   - debugger na 127.0.0.1:5678 (VS Code: Run and Debug → „KWS: attach (Docker)”),
+#   - Postgres dostępny z hosta na 127.0.0.1:5433 (kws / kws, baza kws).
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    image: ksi/kws:debug
+    command: ["python", "manage.py", "runserver", "0.0.0.0:3000"]
+    environment:
+      DEBUGPY: "1"
+    volumes:
+      - .:/app
+    ports:
+      - "127.0.0.1:5678:5678"
+
+  db:
+    ports:
+      - "127.0.0.1:5433:5432"
