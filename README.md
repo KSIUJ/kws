@@ -85,14 +85,3 @@ nginx brzegowy → nginx na VM-ce (kws.internal.ksi.sh) → 127.0.0.1:3000
 Na serwerze, poza gitem: `/opt/kws/.env` (wzór w `.env.example`). Ustawia
 on `COMPOSE_FILE=compose.prod.yml`, więc ręczne `docker compose ...` w
 `/opt/kws` zawsze używa konfiguracji produkcyjnej.
-
-## Wdrażanie
-
-```bash
-scripts/deploy.sh --dry-run   # co pojedzie na serwer
-scripts/deploy.sh             # rsync, build, podmiana kontenera, healthcheck
-```
-
-Skrypt wdraża tylko czysty `origin/main` (inaczej potrzebne jest `--force`),
-sprawdza `.env` na serwerze i cofa obraz aplikacji, jeśli `/healthz` nie
-odpowie. Bazy nie restartuje i nie cofa migracji.

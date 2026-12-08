@@ -1,7 +1,7 @@
 #!/bin/sh
 # Migracje przed startem serwera: compose czeka na zdrową bazę (depends_on),
 # więc tutaj baza już przyjmuje połączenia. Nieudana migracja zatrzymuje
-# start kontenera, a scripts/deploy.sh wtedy cofa wdrożenie.
+# start kontenera.
 set -e
 
 python manage.py migrate --noinput

@@ -27,7 +27,7 @@ if not SECRET_KEY:
     SECRET_KEY = "dev-only-insecure-key"
 
 # 127.0.0.1 i localhost są zawsze dozwolone: z nich przychodzi healthcheck
-# w scripts/deploy.sh i nginx na VM-ce (proxy_pass http://127.0.0.1:3000).
+# Dockera (HEALTHCHECK w Dockerfile) i nginx na VM-ce (proxy_pass http://127.0.0.1:3000).
 ALLOWED_HOSTS = [*env_list("DJANGO_ALLOWED_HOSTS"), "127.0.0.1", "localhost"]
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 
