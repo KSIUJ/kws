@@ -2,6 +2,7 @@
 zmiennych środowiskowych (na serwerze: /opt/kws/.env, wzór w .env.example)."""
 
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -39,6 +40,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "core",
+    "sites",
 ]
 
 MIDDLEWARE = [
@@ -65,6 +67,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "core.context_processors.kws",
             ],
         },
     },
@@ -100,8 +103,28 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+# Testy działają z DEBUG=False i bez collectstatic, więc bez manifestu {% static %}
+# rzuciłby błędem. Hashowanie nazw sprawdza CI w jobie docker (collectstatic w obrazie).
+if sys.argv[1:2] == ["test"]:
+    STORAGES["staticfiles"] = {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Na razie zwykłe logowanie Django (konta zakłada admin). Logowanie przez Keycloak dojdzie później.
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "sites:dashboard"
+LOGOUT_REDIRECT_URL = "home"
+
+# Strony członków. Pliki: <KWS_SITES_ROOT>/<slug>/{deployments/<id>/, current}, serwuje je nginx.
+KWS_SITES_ROOT = Path(os.environ.get("KWS_SITES_ROOT", BASE_DIR / "state" / "sites"))
+# Publiczny adres strony; {slug} zostanie podmieniony. Na serwerze: https://personal.ksi.sh/{slug}/.
+# Wszystkie strony są na jednym hoście, izoluje je nagłówek CSP sandbox z nginxa (patrz README).
+KWS_SITES_URL = os.environ.get("KWS_SITES_URL", "http://personal.localhost:8080/{slug}/")
+KWS_MAX_UPLOAD_BYTES = 50 * 1024 * 1024  # wgrany ZIP
+KWS_MAX_SITE_BYTES = 100 * 1024 * 1024  # strona po rozpakowaniu
+KWS_MAX_FILES = 5000
+KWS_MAX_SITES_PER_USER = 3
+KWS_KEEP_DEPLOYMENTS = 5  # gotowe wersje trzymane na dysku (łącznie z aktywną)
 
 # Aplikacja stoi za nginxem brzegowym i nginxem na VM-ce, które kończą TLS.
 # Przekierowanie na HTTPS robią one, nie Django (healthcheck idzie po HTTP).
@@ -111,6 +134,11 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
+    # Prefiks __Host-: przeglądarka nie przyjmie takiego ciasteczka ustawionego z innej
+    # subdomeny ksi.sh (np. przez JS na personal.ksi.sh), więc nie da się podrzucić
+    # panelowi własnej sesji ani tokenu CSRF (cookie tossing). Wymaga HTTPS, stąd poza DEBUG.
+    SESSION_COOKIE_NAME = "__Host-sessionid"
+    CSRF_COOKIE_NAME = "__Host-csrftoken"
 
 # HSTS (W004) i przekierowanie na HTTPS (W008) ustawia brzeg (Cloudflare,
 # nginx). Włączone tutaj przekierowywałoby też healthcheck po HTTP.

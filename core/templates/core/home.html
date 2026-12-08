@@ -1,20 +1,44 @@
-<!doctype html>
-<html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KWS — KSI Web Services</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.5; }
-    code { background: #f2f2f2; padding: .1rem .3rem; border-radius: 3px; }
-  </style>
-</head>
-<body>
-  <h1>KWS — KSI Web Services</h1>
-  <p>Hosting stron statycznych dla członków KSI. Aplikacja działa.</p>
-  <ul>
-    <li><a href="{% url 'admin:index' %}">Panel admina</a></li>
-    <li><a href="{% url 'healthz' %}">Healthcheck</a> (<code>/healthz</code>)</li>
-  </ul>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Start{% endblock %}
+{% block topbar_title %}Start{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero__eyebrow">Koło Studentów Informatyki UJ</div>
+    <h1 class="hero__title">KSI Web Services</h1>
+    <p class="hero__lead">
+      Hosting stron statycznych dla członków KSI. Wgraj ZIP ze zbudowaną stroną,
+      a po chwili będzie online pod <span class="hero__url">{{ sites_prefix }}twoja-nazwa</span>.
+    </p>
+    <div class="hero__stats">
+      <div class="hero__stat"><strong>{{ stats.online }}</strong><span>stron online</span></div>
+      <div class="hero__stat"><strong>{{ stats.deployments }}</strong><span>opublikowanych wersji</span></div>
+    </div>
+    <div class="hero__actions">
+      {% if user.is_authenticated %}
+        <a class="btn btn--primary btn--lg" href="{% url 'sites:dashboard' %}">Przejdź do swoich stron</a>
+      {% else %}
+        <a class="btn btn--primary btn--lg" href="{% url 'login' %}">Zaloguj się</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2 class="section__title">Jak to działa</h2></div>
+    <div class="grid3 howto">
+      <div class="card howto__step">
+        <div class="card__header"><span class="card__title">Załóż stronę</span></div>
+        <div class="card__body"><p>Wybierz adres, np. <code>{{ sites_prefix }}ala</code>. Każdy członek może mieć kilka stron.</p></div>
+      </div>
+      <div class="card howto__step">
+        <div class="card__header"><span class="card__title">Wgraj ZIP</span></div>
+        <div class="card__body"><p>Spakuj zbudowaną stronę z <code>index.html</code>, np. katalog <code>dist/</code> z Vite, Astro albo Hugo.</p></div>
+      </div>
+      <div class="card howto__step">
+        <div class="card__header"><span class="card__title">Gotowe</span></div>
+        <div class="card__body"><p>Nowa wersja jest online od razu. Poprzednie zostają, więc w razie czego przywrócisz je jednym kliknięciem.</p></div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

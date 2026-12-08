@@ -2,9 +2,15 @@ from django.db import DatabaseError, connection
 from django.http import JsonResponse
 from django.shortcuts import render
 
+from sites.models import Deployment, Site
+
 
 def home(request):
-    return render(request, "core/home.html")
+    stats = {
+        "online": Site.objects.filter(active_deployment__isnull=False).count(),
+        "deployments": Deployment.objects.exclude(status=Deployment.Status.FAILED).count(),
+    }
+    return render(request, "core/home.html", {"stats": stats})
 
 
 def healthz(request):

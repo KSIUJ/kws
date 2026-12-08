@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Nowa strona{% endblock %}
+{% block topbar_title %}Moje strony{% endblock %}
+{% block content_class %}content--narrow{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <div class="breadcrumb"><a href="{% url 'sites:dashboard' %}">Moje strony</a> / Nowa</div>
+      <h1 class="page-title">Nowa strona</h1>
+    </div>
+  </div>
+
+  <form method="post" class="card">
+    {% csrf_token %}
+    <div class="card__body form-grid">
+      <label class="field">
+        <span class="field__label">Adres strony <span class="field__req">*</span></span>
+        <span class="input-prefix">
+          <span class="input-prefix__text">{{ sites_prefix }}</span>
+          <input type="text" name="slug" value="{{ form.slug.value|default:'' }}" maxlength="40" required autofocus
+                 autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="twoja-nazwa"
+                 {% if form.slug.errors %}aria-invalid="true"{% endif %}>
+        </span>
+        {% for error in form.slug.errors %}<span class="field__error">{{ error }}</span>{% endfor %}
+        <span class="field__hint">Od 3 do 40 znaków: małe litery, cyfry i myślniki. Adresu nie da się później zmienić.</span>
+      </label>
+    </div>
+    <div class="form-footer">
+      <a class="btn" href="{% url 'sites:dashboard' %}">Anuluj</a>
+      <button type="submit" class="btn btn--primary">Utwórz stronę</button>
+    </div>
+  </form>
+{% endblock %}

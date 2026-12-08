@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Moje strony{% endblock %}
+{% block topbar_title %}Moje strony{% endblock %}
+{% block topbar_meta %}{{ sites|length }} z {{ max_sites }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <div class="breadcrumb">KSI Web Services</div>
+      <h1 class="page-title">Moje strony</h1>
+    </div>
+    {% if can_create %}
+      <span class="inline-action">
+        <a class="btn btn--primary" href="{% url 'sites:create' %}">{% include "icons/plus.svg" with cls="btn__icon" %}Nowa strona</a>
+      </span>
+    {% endif %}
+  </div>
+
+  {% if not can_create %}
+    <div class="notice notice--warn">Masz już {{ max_sites }} strony, czyli limit na osobę.</div>
+  {% endif %}
+
+  <section class="card">
+    {% if sites %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Strona</th><th>Stan</th><th>Aktywna wersja</th><th>Utworzona</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for site in sites %}
+              <tr class="table__row--link" data-href="{{ site.get_absolute_url }}">
+                <td class="table__primary" data-label="Strona">
+                  <a class="table__link" href="{{ site.get_absolute_url }}">
+                    <div class="table__name">{{ site.slug }}</div>
+                    <div class="table__sub">{{ site.public_url }}</div>
+                  </a>
+                </td>
+                <td data-label="Stan">
+                  {% if site.active_deployment %}<span class="badge badge--ok">online</span>{% else %}<span class="badge badge--muted">pusta</span>{% endif %}
+                </td>
+                <td data-label="Aktywna wersja">
+                  {% if site.active_deployment %}
+                    <span class="table__mono">#{{ site.active_deployment.pk }}</span>
+                    <div class="table__sub">{{ site.active_deployment.created_at|date:"j E Y, H:i" }}</div>
+                  {% else %}—{% endif %}
+                </td>
+                <td data-label="Utworzona">{{ site.created_at|date:"j E Y" }}</td>
+                <td class="table__actions">
+                  {% if site.active_deployment %}
+                    <a class="btn btn--sm" href="{{ site.public_url }}" target="_blank" rel="noopener">Otwórz{% include "icons/external.svg" with cls="btn__icon" %}</a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty">Nie masz jeszcze żadnej strony. Załóż pierwszą i wgraj do niej ZIP ze zbudowaną stroną.</div>
+    {% endif %}
+  </section>
+{% endblock %}

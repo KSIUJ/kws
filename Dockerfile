@@ -54,6 +54,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 COPY . /app
 
+# Katalog na pliki stron. W compose jest tu wolumen, który przy pierwszym użyciu
+# dziedziczy właściciela z obrazu (UID 1001), więc aplikacja może do niego pisać.
+RUN mkdir -p /app/state/sites && chown -R 1001:1001 /app/state
+
 USER 1001
 EXPOSE 3000 5678
 ENTRYPOINT ["sh", "/app/docker-entrypoint.sh"]
@@ -65,6 +69,10 @@ FROM base AS runtime
 # Kod i venv należą do roota: aplikacja może je czytać, ale nie zmieniać.
 COPY --from=build /opt/venv /opt/venv
 COPY --from=build /app /app
+
+# Katalog na pliki stron. W compose jest tu wolumen, który przy pierwszym użyciu
+# dziedziczy właściciela z obrazu (UID 1001), więc aplikacja może do niego pisać.
+RUN mkdir -p /app/state/sites && chown -R 1001:1001 /app/state
 
 USER 1001
 EXPOSE 3000

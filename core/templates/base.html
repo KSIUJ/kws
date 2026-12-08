@@ -1,0 +1,109 @@
+{% load static %}<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{% endblock %} · KSI Web Services</title>
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{% static 'kws/favicon.ico' %}" sizes="any">
+  <link rel="apple-touch-icon" href="{% static 'kws/favicon-256.png' %}">
+  {# Motyw wybrany przez użytkownika, nałożony przed pierwszym malowaniem (AGENTS.md §8). #}
+  <script>(function(){try{var t=localStorage.getItem("kws.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})()</script>
+  <link rel="stylesheet" href="{% static 'kws/ksi.css' %}">
+  <link rel="stylesheet" href="{% static 'kws/kws.css' %}">
+</head>
+<body>
+{% block body %}
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a class="sidebar__brand-row" href="{% url 'home' %}">
+        <img class="sidebar__logo" src="{% static 'kws/logo-ksi.svg' %}" alt="">
+        <div>
+          <div class="sidebar__title">KSI Web Services</div>
+          <div class="sidebar__subtitle">Strony członków</div>
+        </div>
+      </a>
+    </div>
+
+    {% with view=request.resolver_match.view_name|default:"" %}
+    <nav class="sidebar__nav" aria-label="Menu główne">
+      <a class="navlink{% if view == 'home' %} navlink--active{% endif %}" href="{% url 'home' %}" title="Start" aria-label="Start">
+        {% include "icons/home.svg" %}<span class="navlink__label">Start</span>
+      </a>
+      {% if user.is_authenticated %}
+        <a class="navlink{% if view|slice:':6' == 'sites:' %} navlink--active{% endif %}" href="{% url 'sites:dashboard' %}" title="Moje strony" aria-label="Moje strony">
+          {% include "icons/globe.svg" %}<span class="navlink__label">Moje strony</span>
+          {% if nav_site_count %}<span class="navlink__count">{{ nav_site_count }}</span>{% endif %}
+        </a>
+        {% if user.is_staff %}
+          <a class="navlink" href="{% url 'admin:index' %}" title="Panel admina" aria-label="Panel admina">
+            {% include "icons/shield.svg" %}<span class="navlink__label">Panel admina</span>
+          </a>
+        {% endif %}
+      {% endif %}
+    </nav>
+    {% endwith %}
+
+    <div class="sidebar__footer">
+      {% if user.is_authenticated %}
+        <div class="navlink navlink--user" title="{{ user.get_username }}">
+          <span class="sidebar__avatar">{{ user.get_username|slice:":2"|upper }}</span>
+          <span class="navlink__label">{{ user.get_full_name|default:user.get_username }}</span>
+        </div>
+      {% endif %}
+      <button class="navlink navlink--ghost" type="button" data-theme-toggle title="Zmień motyw" aria-label="Zmień motyw">
+        {% include "icons/theme.svg" %}<span class="navlink__label">Zmień motyw</span>
+      </button>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="navlink navlink--ghost" type="submit" title="Wyloguj" aria-label="Wyloguj">
+            {% include "icons/logout.svg" %}<span class="navlink__label">Wyloguj</span>
+          </button>
+        </form>
+      {% else %}
+        <a class="navlink" href="{% url 'login' %}" title="Zaloguj się" aria-label="Zaloguj się">
+          {% include "icons/user.svg" %}<span class="navlink__label">Zaloguj się</span>
+        </a>
+      {% endif %}
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <span class="topbar__title">{% block topbar_title %}KSI Web Services{% endblock %}</span>
+      <span class="topbar__meta">{% block topbar_meta %}{% endblock %}</span>
+    </header>
+    <main class="content {% block content_class %}content--wide{% endblock %} stack">
+      {% for message in messages %}
+        <div class="notice notice--{% if message.level_tag == 'error' %}error{% elif message.level_tag == 'warning' %}warn{% else %}ok{% endif %}" role="status">{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+<script>
+  // Przełącznik motywu: zapamiętany w localStorage pod kws.theme (AGENTS.md §8).
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      var next = dark ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("kws.theme", next); } catch (e) {}
+    });
+  });
+  // Cały wiersz tabeli prowadzi do rekordu (.table__row--link), poza linkami i przyciskami w nim.
+  document.querySelectorAll("tr[data-href]").forEach(function (row) {
+    row.addEventListener("click", function (e) {
+      if (e.target.closest("a, button, form")) return;
+      window.location = row.dataset.href;
+    });
+  });
+</script>
+</body>
+</html>
