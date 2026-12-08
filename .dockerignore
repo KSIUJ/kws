@@ -9,6 +9,5 @@ staticfiles/
 **/__pycache__
 **/*.pyc
 .ruff_cache
-scripts/
 .vscode
 compose*.yml

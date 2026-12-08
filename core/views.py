@@ -8,7 +8,7 @@ def home(request):
 
 
 def healthz(request):
-    """Healthcheck dla scripts/deploy.sh i Dockera: 200 tylko wtedy, gdy
+    """Healthcheck dla Dockera i CI: 200 tylko wtedy, gdy
     aplikacja wstała i ma połączenie z bazą."""
     try:
         with connection.cursor() as cursor:
