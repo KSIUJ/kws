@@ -1,0 +1,1532 @@
+/* ==========================================================================
+   KSI — wspólny arkusz aplikacji koła (ERC, KSI Events i następne).
+
+   Źródło: część wspólna events/src/app/globals.css i erc3/src/app/globals.css.
+   Aplikacja kopiuje ten plik jako początek swojego globals.css i dopisuje
+   własne komponenty POD nim — nie zmienia tokenów ani bazowych komponentów
+   lokalnie. Zmiana wyglądu wspólnego elementu idzie najpierw tutaj, potem do
+   wszystkich aplikacji. Zasady: design/AGENTS.md.
+   ========================================================================== */
+
+
+:root {
+  /* Motyw idzie za ustawieniem systemu; color-scheme dobiera też wygląd
+     kontrolek natywnych, pasków przewijania i pola daty. */
+  color-scheme: light;
+
+  --ksi: rgb(43 45 64);
+  --ksi-hover: rgb(58 61 86);
+  --ksi-soft: rgb(43 45 64 / 0.06);
+
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #e3e6ea;
+  --border-strong: #cdd2d9;
+
+  --text: #1b1d26;
+  --text-muted: #6b7280;
+  --text-faint: #9aa1ab;
+  /* Strzałka w <select>, kolor = --text-muted. */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  --sidebar: rgb(43 45 64);
+  /* Napis na wypełnieniu akcentem: w ciemnym motywie akcent jest jasny,
+     więc biały tekst nie miałby na nim kontrastu. */
+  --on-accent: #fff;
+  --hover: #f2f3f5;
+  --surface-alt: #fbfbfc;
+
+  --ok: #1f8a54;
+  --ok-soft: #e7f4ec;
+  --ok-border: #cbe6d7;
+  --warn: #b26a00;
+  --warn-soft: #fdf2e0;
+  --warn-border: #f2dcb3;
+  --danger: #c0392b;
+  --danger-hover: #a93226;
+  --danger-soft: #fbeceb;
+  --danger-border: #f0cfcb;
+
+  /* Paski zapisów (miejsca na kartach, pasek Zarządu) — paleta w stylu UniFi,
+     sprawdzona pod daltonizm w kolejności pasków, osobno dla obu motywów. */
+  --seat-approved: #006fff;
+  --seat-pending: #00968a;
+  --seat-reserve: #7c4dff;
+
+  --radius: 4px;
+  --sidebar-w: 232px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- Motyw ciemny -------------------------------------------------------- */
+
+/* Motyw ciemny w dwóch wariantach tego samego zestawu zmiennych: automatycznie
+   (gdy system tak mówi, a użytkownik nie wymusił jasnego) i na żądanie
+   (`data-theme` ustawiane w ustawieniach profilu, zapisywane w przeglądarce).
+   Deklaracje muszą być powtórzone, bo CSS nie pozwala dzielić bloku między
+   selektorami o różnych warunkach. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* Granat marki rozjaśniony — na ciemnym tle oryginalny zlewałby się
+       z płaszczyzną i gubił kontrast na przyciskach. */
+    --ksi: #7b83b4;
+    --ksi-hover: #8f96c4;
+    --ksi-soft: rgb(123 131 180 / 0.14);
+    /* Sidebar i ekran logowania zostają ciemniejsze niż treść. */
+    --sidebar: #171922;
+    --on-accent: #14161d;
+
+    --bg: #12141a;
+    --surface: #1b1e27;
+    --surface-alt: #202430;
+    --hover: #262a36;
+    --border: #2b303c;
+    --border-strong: #3c4250;
+
+    --text: #e7e9ee;
+    --text-muted: #a2a9b6;
+    --text-faint: #7f8797;
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a2a9b6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    --ok: #58c896;
+    --ok-soft: rgb(88 200 150 / 0.14);
+    --ok-border: rgb(88 200 150 / 0.32);
+    --warn: #e2a54a;
+    --warn-soft: rgb(226 165 74 / 0.14);
+    --warn-border: rgb(226 165 74 / 0.34);
+    --danger: #f2756a;
+    --danger-hover: #d9635a;
+    --danger-soft: rgb(242 117 106 / 0.14);
+    --danger-border: rgb(242 117 106 / 0.34);
+
+    --seat-approved: #3d8bff;
+    --seat-pending: #14a596;
+    --seat-reserve: #9077ff;
+  }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Granat marki rozjaśniony — na ciemnym tle oryginalny zlewałby się
+       z płaszczyzną i gubił kontrast na przyciskach. */
+    --ksi: #7b83b4;
+    --ksi-hover: #8f96c4;
+    --ksi-soft: rgb(123 131 180 / 0.14);
+    /* Sidebar i ekran logowania zostają ciemniejsze niż treść. */
+    --sidebar: #171922;
+    --on-accent: #14161d;
+
+    --bg: #12141a;
+    --surface: #1b1e27;
+    --surface-alt: #202430;
+    --hover: #262a36;
+    --border: #2b303c;
+    --border-strong: #3c4250;
+
+    --text: #e7e9ee;
+    --text-muted: #a2a9b6;
+    --text-faint: #7f8797;
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a2a9b6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    --ok: #58c896;
+    --ok-soft: rgb(88 200 150 / 0.14);
+    --ok-border: rgb(88 200 150 / 0.32);
+    --warn: #e2a54a;
+    --warn-soft: rgb(226 165 74 / 0.14);
+    --warn-border: rgb(226 165 74 / 0.34);
+    --danger: #f2756a;
+    --danger-hover: #d9635a;
+    --danger-soft: rgb(242 117 106 / 0.14);
+    --danger-border: rgb(242 117 106 / 0.34);
+
+    --seat-approved: #3d8bff;
+    --seat-pending: #14a596;
+    --seat-reserve: #9077ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* --- Shell ------------------------------------------------------------- */
+
+.shell { display: flex; min-height: 100vh; }
+/* Telefon w poziomie: treść nie wchodzi pod wycięcie aparatu. */
+.shell { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  background: var(--sidebar);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar__brand {
+  padding: 20px 18px 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.09);
+}
+
+.sidebar__title { font-size: 15px; font-weight: 600; letter-spacing: 0.2px; }
+.sidebar__subtitle { font-size: 11px; color: rgb(255 255 255 / 0.55); margin-top: 2px; }
+
+.sidebar--mini { --sidebar-w: 56px; }
+.sidebar__mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.12);
+  font-weight: 600;
+  font-size: 13px;
+}
+.sidebar--mini .sidebar__brand { padding: 16px 0; display: grid; place-items: center; }
+.sidebar--mini .sidebar__brand-row > div { display: none; }
+
+.sidebar__nav { padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.sidebar--mini .sidebar__nav { padding: 12px 8px; }
+
+.navlink__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.navlink__label { flex: 1; text-align: left; }
+
+/* Przycisk wygląda tu jak pozycja menu, więc dziedziczy jej krój i kolor. */
+.navlink--ghost {
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Po zwinięciu zostaje sama ikona wyśrodkowana w kolumnie. */
+.sidebar--mini .navlink { justify-content: center; padding: 9px 0; }
+.sidebar--mini .navlink__label { display: none; }
+/* Licznik nachodził na ikonę i był nieczytelny; po zwinięciu zostaje
+   w tytule pozycji, czyli w dymku. */
+.sidebar--mini .navlink__count { display: none; }
+.sidebar--mini .sidebar__footer { padding: 10px 8px; }
+
+.navlink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  color: rgb(255 255 255 / 0.72);
+  font-size: 13px;
+  transition: background 0.12s, color 0.12s;
+}
+.navlink:hover { background: rgb(255 255 255 / 0.07); color: #fff; }
+.navlink--active { background: rgb(255 255 255 / 0.12); color: #fff; font-weight: 500; }
+
+.navlink__count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  background: rgb(255 255 255 / 0.14);
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+
+.sidebar__footer {
+  padding: 12px 14px;
+  border-top: 1px solid rgb(255 255 255 / 0.09);
+  font-size: 11px;
+  color: rgb(255 255 255 / 0.55);
+}
+/* Pozycja „zalogowany” prowadzi do profilu i ustawień wyglądu. */
+.navlink--user { color: rgb(255 255 255 / 0.82); }
+.navlink--user .navlink__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sidebar__avatar {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topbar__title { font-size: 15px; font-weight: 600; }
+.topbar__meta { color: var(--text-muted); font-size: 12px; }
+
+.content { padding: 20px 24px 40px; flex: 1; }
+
+/* Znacznik instancji pokazowej przy koncie w menu. Celowo drobny: dane są
+   zmyślone, więc to informacja, a nie ostrzeżenie. */
+.sidebar__demo {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Pasek trybu testowego. Celowo krzykliwy i przyklejony na górze treści:
+   wyłączone logowanie nie może wyglądać jak drobna adnotacja. */
+.testing {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 8px 24px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* --- Cards & tables ----------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* Przycina ostatnią linię tabeli (patrz `.table` niżej) i porządkuje rogi. */
+  overflow: hidden;
+}
+.card__header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card__title { font-size: 13px; font-weight: 600; }
+.card__body { padding: 16px; }
+
+/* Linia pod ostatnim wierszem wypada poza kadr karty, zamiast być wyłączana
+   regułą `:last-child`. Reguła zależna od pozycji zmienia się przy każdym
+   zawężeniu listy, a przeglądarka potrafi wtedy nie odmalować tego miejsca —
+   linia znikała po wyłączeniu filtrów i wracała dopiero przy zmianie
+   powiększenia. Tak każdy wiersz ma zawsze ten sam styl. */
+.table { width: 100%; border-collapse: collapse; margin-bottom: -1px; }
+/* Linie między wierszami rysuje cień, a nie obramowanie komórki.
+   Wysokości wierszy wychodzą ułamkowe (58,5 px przy dwóch liniach tekstu), więc
+   przy zwykłym skalowaniu ekranu krawędź wypada na połowie piksela i Chrome
+   potrafi zgubić cały włos — najczęściej w ciemnym motywie, gdzie kolor linii
+   i tak jest ledwie widoczny. Cień w takiej sytuacji zostaje wygładzony zamiast
+   zniknąć. Zmiana wysokości listy (np. włączenie filtru) przesuwa wiersze, więc
+   bez tego linie znikały „losowo”. */
+.table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  padding: 9px 16px;
+  box-shadow: 0 1px 0 var(--border);
+  white-space: nowrap;
+}
+.table td {
+  padding: 10px 16px;
+  box-shadow: 0 1px 0 var(--border);
+  vertical-align: middle;
+}
+.table tbody tr:hover { background: var(--ksi-soft); }
+/* Wiersz spoza przedziału wskazanego na osi czasu. Wygaszenie, a nie ukrycie:
+   lista ma dalej pokazywać, ile tego jest i gdzie leży wskazany fragment.
+   Przejście krótkie, bo wskaźnik wędruje po słupkach szybko. */
+.table__row--dim { opacity: 0.32; transition: opacity 90ms ease-out; }
+.table__row--dim:hover { opacity: 0.6; }
+.table__name { font-weight: 500; }
+.table__sub { color: var(--text-muted); font-size: 12px; }
+.table__mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.table__actions { text-align: right; white-space: nowrap; }
+
+/* Nagłówek jako przełącznik porządku. Przycisk dziedziczy typografię `th`,
+   więc kolumny bez sortowania wyglądają tak samo jak te z nim. */
+.table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* Ujemny margines wyrównuje tekst do nagłówków bez przycisku, a mimo to
+     zostawia palcowi trochę wysokości. */
+  margin: -6px 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.table__sort:hover { color: var(--text); }
+.table__sort:focus-visible { outline: 2px solid var(--ksi); outline-offset: 2px; border-radius: 4px; }
+.table__sort--on { color: var(--text); }
+/* Strzałka „w obie strony” jest blada, dopóki lista nie jest ułożona po tej
+   kolumnie — zapowiada możliwość, zamiast udawać stan. */
+.table__arrow { opacity: 0.35; font-size: 10px; }
+.table__sort:hover .table__arrow { opacity: 0.7; }
+.table__sort--on .table__arrow { opacity: 1; }
+
+.empty { padding: 40px 16px; text-align: center; color: var(--text-muted); }
+
+/* --- Controls ----------------------------------------------------------- */
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field__label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+.field__hint { font-size: 11px; color: var(--text-faint); }
+/* Zastrzeżenie do wartości w polu — czytane razem z polem, więc tuż pod nim
+   i w kolorze błędu, nie podpowiedzi. */
+.field__error { font-size: 11px; color: var(--danger); }
+.field__req { color: var(--danger); }
+/* Pole powiązane z innym źródłem (np. z Keycloakiem): znaczek z dymkiem. */
+.field__bound { color: var(--ok); font-weight: 600; cursor: help; }
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="search"], select {
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+/* Natywna strzałka (zwłaszcza podwójna w Safari) nie pasuje do pola — własny
+   szewron (SVG w --select-chevron, osobno dla każdego motywu). Od prawej
+   krawędzi tyle samo co tekst od lewej (10px). */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: var(--select-chevron);
+  /* Kreska w SVG kończy się ~1,75px przed krawędzią obrazka, stąd 8px, nie 10px. */
+  background-position: right 8px center;
+  background-size: 12px 12px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+input:focus, select:focus {
+  border-color: var(--ksi);
+  box-shadow: 0 0 0 3px var(--ksi-soft);
+}
+/* opacity: Chrome dodatkowo przyciemnia wyłączony select — wyrównujemy do pól tekstowych. */
+input:disabled, select:disabled { background: var(--hover); color: var(--text-muted); cursor: default; opacity: 1; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, opacity 0.12s;
+}
+.btn:hover:not(:disabled) { background: var(--hover); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn--primary { background: var(--ksi); border-color: var(--ksi); color: var(--on-accent); }
+.btn--primary:hover:not(:disabled) { background: var(--ksi-hover); border-color: var(--ksi-hover); }
+.btn--sm { padding: 4px 10px; font-size: 12px; }
+.btn--link { border: none; background: none; padding: 0; color: var(--ksi); text-decoration: underline; }
+
+.input-row { display: flex; gap: 8px; align-items: stretch; }
+.input-row .btn { white-space: nowrap; }
+
+.search { position: relative; max-width: 320px; width: 100%; }
+.search input { padding-left: 30px; }
+.search__icon { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: var(--text-faint); pointer-events: none; }
+
+/* --- Chips & badges ------------------------------------------------------ */
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.chip:hover { border-color: var(--ksi); }
+.chip--on { background: var(--ksi); border-color: var(--ksi); color: var(--on-accent); }
+/* Żeton zespołu niesie kolor roli z Discorda w zmiennej --team: kropka zawsze,
+   a po zaznaczeniu także obramowanie i przygaszone tło. Kolor nie zastępuje
+   tekstu — wypełnienie każdą z barw dawałoby napis bez kontrastu. */
+.chip--team { gap: 7px; }
+.chip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--team);
+  flex: none;
+}
+.chip--team:hover { border-color: var(--team); }
+.chip--team-on {
+  border-color: var(--team);
+  background: color-mix(in srgb, var(--team) 16%, var(--surface));
+  font-weight: 500;
+}
+
+.chip--static { cursor: default; }
+.chip__x {
+  border: none;
+  background: none;
+  padding: 0 0 0 2px;
+  margin: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.chip__x:hover { color: var(--danger); }
+.chip__x:disabled { cursor: default; opacity: 0.4; }
+.chip--suggest { border-style: dashed; color: var(--ksi); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.badge--ok { background: var(--ok-soft); color: var(--ok); }
+.badge--warn { background: var(--warn-soft); color: var(--warn); }
+.badge--muted { background: var(--hover); color: var(--text-muted); }
+.badge--error { background: var(--danger-soft); color: var(--danger); }
+
+/* Kilka plakietek w jednej komórce łamie się razem z nią. */
+.badges { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* Obecność na serwerach Discorda pod nickiem: drobne, w jednym rzędzie,
+   w kolorze Discorda (blurple) — ten sam w obu motywach, bo to kolor marki.
+   Brak na serwerze to sam obrys z przekreśleniem. */
+.badges--discord { flex-wrap: nowrap; gap: 3px; margin-top: 2px; }
+.badge--discord {
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 15px;
+  border-radius: 4px;
+  border: 1px solid #5865f2;
+  background: #5865f2;
+  color: #fff;
+}
+.badge--discord-off {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+  text-decoration: line-through;
+}
+
+/* --- Notices ------------------------------------------------------------- */
+
+.notice { padding: 9px 12px; border-radius: var(--radius); font-size: 12px; border: 1px solid transparent; }
+.notice--ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+.notice--warn { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+.notice--error { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+.form-footer__msg { margin-right: auto; }
+
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  margin: 0 0 12px;
+}
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+/* Filtry i ich reset trzymają się razem przy prawej krawędzi nagłówka. */
+.page-head__filters { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.breadcrumb { color: var(--text-muted); font-size: 12px; margin-bottom: 4px; }
+.page-title { font-size: 18px; font-weight: 600; margin: 0; }
+
+/* --- Login --------------------------------------------------------------- */
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--sidebar);
+  padding: 24px;
+}
+.login__card {
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 32px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+.login__title { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+.login__sub { color: var(--text-muted); margin: 0 0 24px; font-size: 12px; }
+.login .btn { width: 100%; justify-content: center; }
+
+/* --- Checkbox & wyłączone pola ------------------------------------------- */
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+.checkbox input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ksi);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Pole nieaktywne: czytelne, ale wyraźnie wygaszone. */
+.field--off { opacity: 0.45; }
+.field--off .btn { pointer-events: none; }
+
+.inline-action { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* Grupa checkboxów w jednym rzędzie, łamana na wąskich ekranach.
+   Odstęp między pozycjami musi być wyraźnie większy niż ten między etykietą
+   a jej opisem, inaczej sąsiednie przełączniki zlewają się w jeden ciąg. */
+.checkbox-row { display: flex; flex-wrap: wrap; gap: 14px 48px; align-items: center; }
+.checkbox-row .checkbox { gap: 9px; }
+
+/* --- Pasek zaznaczania wielu pozycji ------------------------------------- */
+
+.bulkbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* Przełącznik i licznik po lewej, przy polach wyboru; samo usuwanie po prawej,
+   żeby nie kliknąć go odruchowo w miejscu, gdzie chwilę wcześniej był „Zaznacz”. */
+.bulkbar__count { color: var(--text-muted); font-size: 12px; }
+.bulkbar__actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.bulkbar__warn { color: var(--danger); font-size: 12px; font-weight: 500; }
+.bulkbar__result { margin-bottom: 12px; }
+.bulkbar__tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.bulkbar__tools + .bulkbar__actions { margin-left: 0; }
+.bulkbar__tools select { width: auto; padding: 4px 8px; font-size: 12px; }
+/* Wynik akcji zbiorczej pod paskiem, w pełnej szerokości. */
+.bulkbar__note { flex-basis: 100%; order: 1; }
+
+.btn--danger { background: var(--danger); border-color: var(--danger); color: var(--on-accent); }
+.btn--danger:hover:not(:disabled) { background: var(--danger-hover); border-color: var(--danger-hover); }
+
+/* Kolumna z checkboxem trzyma stałą, wąską szerokość. */
+.table td.table__select,
+.table th.table__select { width: 34px; padding-right: 0; }
+.table__select input { width: 15px; height: 15px; accent-color: var(--ksi); cursor: pointer; margin: 0; }
+
+.table-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.table-wrap .table { min-width: 640px; }
+/* Ścieśnienie, gdy do zmieszczenia brakuje niewiele (`useDenseFit` w
+   DataTable). Skrajne komórki zachowują odstęp od krawędzi karty. */
+.table-wrap[data-dense] .table th,
+.table-wrap[data-dense] .table td { padding-left: 7px; padding-right: 7px; }
+/* Wieloczłonowy nagłówek („Nazwa użytkownika”) może wtedy zająć dwie linie. */
+.table-wrap[data-dense] .table th { white-space: normal; }
+.table-wrap[data-dense] .table__sort { text-align: left; }
+.table-wrap[data-dense] .table th:first-child,
+.table-wrap[data-dense] .table td:first-child { padding-left: 16px; }
+.table-wrap[data-dense] .table th:last-child,
+.table-wrap[data-dense] .table td:last-child { padding-right: 16px; }
+
+/* Cały wiersz prowadzi do konta — przycisk „Edytuj” byłby drugim sposobem
+   na to samo, a kursor i podświetlenie mówią o tym wystarczająco. */
+.table__row--link { cursor: pointer; }
+.table__row--link:hover { background: var(--ksi-soft); }
+.table__link { display: block; color: inherit; }
+.table__link:focus-visible { outline: 2px solid var(--ksi); outline-offset: 2px; border-radius: 2px; }
+
+
+/* Wskaźnik strumienia zdarzeń w pasku tytułu. */
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+.live__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  flex: none;
+}
+.live--on { color: var(--ok); }
+.live--on .live__dot { background: var(--ok); animation: live-pulse 2s ease-in-out infinite; }
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live--on .live__dot { animation: none; }
+}
+
+/* --- Wysuwany panel filtrów ---------------------------------------------- */
+
+.panel__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(0 0 0 / 0.3);
+}
+.panel {
+  position: fixed;
+  z-index: 41;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: min(360px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -12px 0 32px rgb(0 0 0 / 0.18);
+}
+.panel__top,
+.panel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.panel__top { border-bottom: 1px solid var(--border); }
+.panel__foot { border-top: 1px solid var(--border); background: var(--surface-alt); }
+.panel__scroll { flex: 1; overflow-y: auto; overflow-anchor: none; }
+
+.panel__section { border-bottom: 1px solid var(--border); }
+.panel__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  /* Nagłówek sekcji jest przyciskiem, więc ma się mieścić w regule „palec
+     potrzebuje około 44 px”. */
+  min-height: 46px;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.panel__head--static { cursor: default; }
+.panel__head:hover:not(.panel__head--static) { background: var(--hover); }
+.panel__chevron { color: var(--text-faint); font-size: 11px; }
+.panel__count {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: var(--ksi);
+  color: var(--on-accent);
+  font-size: 11px;
+}
+.panel__body { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.panel__dates { display: flex; gap: 12px; flex-wrap: wrap; }
+.panel__search { font-size: 12px; padding: 5px 8px; }
+
+/* Lista bywa długa (karta na osobę), więc przewija się w obrębie sekcji.
+   `overflow-anchor: none` wyłącza samoczynną korektę przewinięcia przy zmianie
+   wysokości zawartości — to ona potrafi przesunąć wiersz spod kursora między
+   naciśnięciem a puszczeniem przycisku. */
+.panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+  overflow-anchor: none;
+}
+.panel__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  /* Cały wiersz jest celem kliknięcia — przy myszy wystarczy wysokość treści,
+     przy palcu dokłada się jej w trybie dotykowym (niżej). */
+  padding: 5px 4px;
+  border: none;
+  background: none;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  /* Zaznaczanie tekstu przy szybkim klikaniu tylko przeszkadza, a `manipulation`
+     zdejmuje mobilne oczekiwanie na dwuklik. */
+  user-select: none;
+  touch-action: manipulation;
+}
+.panel__option:hover { background: var(--hover); }
+.panel__option:focus-visible { outline: 2px solid var(--ksi); outline-offset: -2px; }
+
+/* Kwadracik rysowany sami, bo wiersz jest przyciskiem, a nie etykietą pola. */
+.panel__box {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--on-accent);
+}
+.panel__option--on .panel__box { background: var(--ksi); border-color: var(--ksi); }
+.panel__label { flex: 1; min-width: 0; }
+.panel__note {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.panel__badge { color: var(--text-faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+.panel .chip { touch-action: manipulation; }
+
+@media (max-width: 860px) {
+  /* Sidebar przestaje być kolumną i staje się paskiem nad treścią —
+     przy szerokości telefonu 232px stałej kolumny zabierało pół ekranu. */
+  .shell { flex-direction: column; }
+
+  /* Pasek na telefonie jest jednym rzędem ikon. Etykiety rozpychały go szerzej
+     niż ekran, a wtedy przesuwała się cała strona i pozycje po prawej (zwijanie,
+     wylogowanie) zostawały poza widokiem. */
+  .sidebar {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 auto;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    overflow: hidden;
+  }
+  .sidebar__brand { padding: 0; border: none; flex: 0 0 auto; }
+  .sidebar__title,
+  .sidebar__subtitle { display: none; }
+  .sidebar__nav { flex: 1 1 auto; flex-direction: row; padding: 0; gap: 4px; min-width: 0; }
+  .sidebar__footer {
+    padding: 0;
+    border: none;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Same ikony, a aktywna pozycja rozwija się w pigułkę z nazwą i licznikiem.
+     Pozostałe zachowują dymek i aria-label; licznik wisi im na rogu ikony.
+     Etykieta jest zwijana przez max-width (nie display), żeby rozwinięcie
+     dało się animować. */
+  .navlink {
+    position: relative;
+    padding: 8px;
+    gap: 0;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  .navlink__label {
+    flex: none;
+    max-width: 0;
+    margin-left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition: max-width 0.22s ease, margin-left 0.22s ease, opacity 0.16s ease;
+  }
+  .sidebar .navlink--active .navlink__label { max-width: 130px; margin-left: 8px; opacity: 1; }
+  .sidebar .navlink .navlink__count {
+    position: absolute;
+    top: 1px;
+    right: 0;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--sidebar);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .sidebar .navlink--active .navlink__count {
+    position: static;
+    margin-left: 8px;
+    min-width: 0;
+    height: auto;
+    padding: 1px 7px;
+    background: rgb(255 255 255 / 0.2);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .sidebar__demo { display: none; }
+  .navlink--ghost { width: auto; }
+
+  /* Reguły zwiniętego menu z desktopu mają wyższą specyficzność, więc trzeba je
+     tu wyzerować — inaczej zapamiętany stan „mini” rozjeżdżałby pasek. */
+  .sidebar--mini { --sidebar-w: 100%; }
+  .sidebar--mini .sidebar__brand { padding: 0; display: block; }
+  .sidebar--mini .sidebar__nav { padding: 0; }
+  .sidebar--mini .sidebar__footer { padding: 0; }
+  .sidebar--mini .navlink { padding: 8px; }
+
+  /* Zwijanie menu nie ma tu sensu: pasek jest już ikonami. */
+  .sidebar__collapse { display: none; }
+  .sidebar__footer form { flex: 0 0 auto; }
+
+  /* Góra to logo i konto, nawigacja to pływający pasek na dole (position:
+     fixed — żaden przodek nie ma transform, więc kotwiczy się do okna).
+     Aktywna pozycja jest rozwinięta (nazwa + licznik), reszta to ikony;
+     pasek chowa się przy przewijaniu w dół i wraca przy przewijaniu w górę. */
+  .sidebar__title { display: block; font-size: 14px; }
+  .sidebar--mini .sidebar__brand-row > div { display: block; }
+  .sidebar__brand-row { gap: 8px; }
+  .sidebar__footer { margin-left: auto; }
+  .sidebar__footer .navlink { padding: 8px 6px; }
+  /* W górnym pasku konto to ikona; rozwija się tylko dolna nawigacja. */
+  .sidebar__footer .navlink--active .navlink__label { max-width: 0; margin-left: 0; opacity: 0; }
+  /* Zapamiętany stan „zwinięte” z desktopu (klasa --mini) nie dotyczy telefonu:
+     widoczność etykiet ustala tu max-width. */
+  .sidebar .navlink__label { display: block; }
+
+  /* Treść nie chowa się pod pływającym paskiem. */
+  .main { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+  .sidebar .sidebar__nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 40;
+    max-width: 460px;
+    margin: 0 auto;
+    flex: none;
+    padding: 4px;
+    gap: 2px;
+    /* space-between: skrajne pozycje dosunięte do wspólnego, równego marginesu. */
+    justify-content: space-between;
+    overflow: hidden;
+    background: var(--sidebar);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 999px;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .sidebar .sidebar__nav--hidden {
+    transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom)));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sidebar__nav .navlink {
+    padding: 10px;
+    border-radius: 999px;
+    -webkit-tap-highlight-color: transparent;
+    outline-offset: -2px;
+  }
+  .sidebar__nav .navlink:hover { background: none; }
+  .sidebar__nav .navlink:active { background: rgb(255 255 255 / 0.1); }
+  .sidebar__nav .navlink:focus-visible { outline: 2px solid rgb(255 255 255 / 0.5); }
+  .sidebar__nav .navlink--active,
+  .sidebar__nav .navlink--active:hover,
+  .sidebar__nav .navlink--active:active { background: rgb(255 255 255 / 0.16); }
+  .sidebar__nav .navlink:not(.navlink--active):not(.navlink--alert) .navlink__count { display: none; }
+  /* Długa nazwa ustępuje miejsca (wielokropek), zamiast wypychać pasek. */
+  .sidebar__nav .navlink--active { flex: 0 1 auto; min-width: 0; }
+  .sidebar .sidebar__nav .navlink--active .navlink__label { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; }
+
+  .topbar {
+    height: auto;
+    min-height: 48px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+  .content { padding: 14px 14px 32px; }
+
+  .card__header { flex-wrap: wrap; }
+  .search { max-width: none; }
+
+  /* Nagłówek strony łamie się na dwie kolumny, więc akcje idą do prawej
+     krawędzi — zawinięte przyciski o różnej szerokości wyrównane do lewej
+     wyglądały jak rozsypane. */
+  .page-head { align-items: flex-start; flex-wrap: wrap; }
+  .page-head .inline-action,
+  .page-head__filters { justify-content: flex-end; margin-left: auto; }
+
+  /* Pole UID i przycisk czytnika nie mieszczą się obok siebie. */
+  .input-row { flex-wrap: wrap; }
+  .input-row input { min-width: 0; flex: 1 1 100%; }
+  .input-row .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* Stopka formularza: komunikat w osobnej linii, przyciski pełną szerokością. */
+  .form-footer { flex-wrap: wrap; padding: 12px 14px; }
+  .form-footer__msg { flex: 1 1 100%; margin-right: 0; }
+  .form-footer .btn { flex: 1 1 auto; justify-content: center; }
+
+  .checkbox-row { gap: 12px 24px; }
+
+  /* Tabela rozkłada się na karty — jeden rekord to jedna karta, etykiety
+     kolumn wracają jako podpisy przy wartościach. Nic nie jedzie w bok. */
+  .table-wrap { overflow: visible; }
+  .table-wrap .table { min-width: 0; }
+  .table thead { display: none; }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td { display: block; width: 100%; }
+
+  /* Kafelki na wąskim ekranie — ta sama rzecz co wyżej, dlatego też cieniem. */
+  .table tr { padding: 14px 16px; box-shadow: 0 1px 0 var(--border); }
+  .table td { box-shadow: none; }
+
+  .table td {
+    border: none;
+    padding: 4px 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-faint);
+  }
+
+  /* Nazwisko z e-mailem to nagłówek karty, nie para etykieta–wartość. */
+  .table td.table__primary { display: block; padding-bottom: 8px; }
+  .table td.table__primary::before { display: none; }
+
+  /* Na karcie checkbox nie może zostać przy szerokości 34px z widoku tabeli. */
+  .table td.table__select { width: 100%; }
+
+  .table td.table__actions { padding-top: 12px; }
+  .table td.table__actions::before { display: none; }
+  .table td.table__actions .btn { width: 100%; justify-content: center; }
+
+  /* Kandydat z archiwum: opis i przycisk jeden pod drugim. */
+  .match__row { align-items: stretch; }
+  .match__row .btn { width: 100%; justify-content: center; }
+}
+
+/* ======================================================================== */
+/* Warstwa treści (z KSI Events): hero, kafelki, strona wydarzenia, karty     */
+/* ======================================================================== */
+
+:root {
+  /* Granat strony koła — akcent kafelków i hero, wspólny z landingiem. */
+  --night: #15151f;
+  --night-2: #252736;
+  --accent: #5c5f8a;
+  --accent-light: #a9acdf;
+  --shadow: 0 1px 2px rgb(16 18 30 / 0.05), 0 4px 16px rgb(16 18 30 / 0.06);
+  --shadow-hover: 0 2px 4px rgb(16 18 30 / 0.06), 0 10px 28px rgb(16 18 30 / 0.12);
+  --radius-lg: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-hover: 0 8px 28px rgb(0 0 0 / 0.45);
+  }
+}
+:root[data-theme="dark"] {
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-hover: 0 8px 28px rgb(0 0 0 / 0.45);
+}
+
+.sidebar__logo { width: 30px; height: 30px; border-radius: 50%; background: #fff; flex: none; padding: 1px; }
+.sidebar__brand-row { display: flex; align-items: center; gap: 10px; }
+.sidebar__section {
+  margin: 14px 10px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.38);
+}
+.sidebar--mini .sidebar__section { display: none; }
+
+/* Treść wyśrodkowana w kolumnie obok menu — na szerokim monitorze nie
+   przykleja się do lewej krawędzi z pustym pasem po prawej. */
+.content--wide { max-width: 1680px; width: 100%; margin-inline: auto; }
+.content--narrow { max-width: 920px; width: 100%; margin-inline: auto; }
+
+textarea, input[type="number"], input[type="datetime-local"], input[type="file"] {
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  outline: none;
+}
+textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
+textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+textarea:focus, input[type="number"]:focus, input[type="datetime-local"]:focus {
+  border-color: var(--ksi);
+  box-shadow: 0 0 0 3px var(--ksi-soft);
+}
+input[type="file"] { padding: 6px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+.form-grid { display: flex; flex-direction: column; gap: 16px; }
+.btn--lg { padding: 10px 20px; font-size: 14px; }
+.btn--block { width: 100%; justify-content: center; }
+.muted { color: var(--text-muted); }
+.small { font-size: 12px; }
+
+/* --- Hero na stronie startowej ------------------------------------------- */
+
+.hero {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 32px 32px 28px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 20%, rgb(169 172 223 / 0.35), transparent 45%),
+    radial-gradient(circle at 10% 110%, rgb(92 95 138 / 0.6), transparent 50%),
+    linear-gradient(135deg, var(--night) 0%, var(--night-2) 55%, #2f3150 100%);
+  margin-bottom: 24px;
+}
+.hero::after {
+  /* Ksi z logo koła jako znak wodny. */
+  content: "ξ";
+  position: absolute;
+  right: 28px;
+  bottom: -46px;
+  font-size: 220px;
+  line-height: 1;
+  font-family: Georgia, "Times New Roman", serif;
+  color: rgb(255 255 255 / 0.06);
+  pointer-events: none;
+}
+.hero__eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-light); font-weight: 600; }
+.hero__title { font-size: 28px; font-weight: 700; margin: 6px 0 8px; letter-spacing: -0.01em; }
+.hero__lead { margin: 0; max-width: 560px; color: rgb(255 255 255 / 0.75); font-size: 14px; }
+.hero__stats { display: flex; gap: 28px; margin-top: 22px; flex-wrap: wrap; }
+.hero__stat strong { display: block; font-size: 22px; font-weight: 700; }
+.hero__stat span { font-size: 12px; color: rgb(255 255 255 / 0.6); }
+
+.section { margin-bottom: 32px; }
+.section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.section__title { font-size: 16px; font-weight: 600; margin: 0; }
+.section__link { font-size: 12px; color: var(--ksi); font-weight: 500; }
+.section__link:hover { text-decoration: underline; }
+
+/* --- Kafelki wydarzeń ------------------------------------------------------ */
+
+.ecards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.ecard {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.ecard:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.ecard__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: linear-gradient(135deg, var(--night-2), var(--accent));
+  overflow: hidden;
+}
+.ecard__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ecard__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 64px;
+  color: rgb(255 255 255 / 0.22);
+}
+.ecard__date {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 10px 5px;
+  text-align: center;
+  line-height: 1.1;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+}
+.ecard__day { display: block; font-size: 18px; font-weight: 700; }
+.ecard__month { display: block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.ecard__status { position: absolute; right: 12px; top: 12px; display: flex; gap: 6px; }
+.ecard__body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.ecard__title { font-size: 15px; font-weight: 600; margin: 0; line-height: 1.35; }
+.ecard__meta { font-size: 12px; color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; }
+.ecard__summary { font-size: 13px; color: var(--text-muted); margin: 2px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ecard__foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.kind__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--kind); }
+
+.seats { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.seats__detail { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+/* Pasek z odcinków (zatwierdzone, oczekujące) oddzielonych szczeliną. */
+.seats__bar { display: flex; gap: 2px; height: 4px; border-radius: 2px; background: var(--hover); overflow: hidden; margin-top: 4px; width: 100px; }
+.seats__fill { height: 100%; background: var(--seat-approved); }
+.seats__fill--pending { background: var(--seat-pending); }
+
+.draft-tag { background: var(--warn-soft); color: var(--warn); }
+
+/* --- Strona wydarzenia ----------------------------------------------------- */
+
+.ehero {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  min-height: 260px;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  background: linear-gradient(135deg, var(--night), var(--accent));
+  margin-bottom: 20px;
+}
+.ehero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ehero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 10 20 / 0) 30%, rgb(10 10 20 / 0.82) 100%); }
+.ehero__text { position: relative; z-index: 1; padding: 24px 28px; }
+.ehero__title { font-size: 28px; font-weight: 700; margin: 6px 0 4px; letter-spacing: -0.01em; }
+.ehero__sub { color: rgb(255 255 255 / 0.8); font-size: 14px; }
+.ehero .kind { color: rgb(255 255 255 / 0.85); }
+
+.elayout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+@media (max-width: 960px) { .elayout { grid-template-columns: 1fr; } }
+.aside-sticky { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; }
+
+.facts { display: flex; flex-direction: column; gap: 12px; }
+.fact { display: flex; gap: 12px; align-items: flex-start; }
+.fact__icon { width: 18px; height: 18px; flex: none; color: var(--text-faint); margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.fact__label { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.fact__value { font-size: 13px; }
+
+.prose { font-size: 14px; line-height: 1.7; }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose h1, .prose h2, .prose h3 { line-height: 1.3; margin: 1.4em 0 0.5em; }
+.prose h1 { font-size: 20px; } .prose h2 { font-size: 17px; } .prose h3 { font-size: 15px; }
+.prose a { color: var(--ksi); text-decoration: underline; }
+.prose code { background: var(--hover); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+.prose pre { background: var(--hover); padding: 12px; border-radius: var(--radius); overflow-x: auto; }
+.prose blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--border-strong); color: var(--text-muted); }
+.prose table { border-collapse: collapse; }
+.prose th, .prose td { border: 1px solid var(--border); padding: 4px 10px; }
+
+.status-box { display: flex; flex-direction: column; gap: 10px; }
+.status-box__state { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.status-dot--ok { background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
+.status-dot--warn { background: var(--warn); box-shadow: 0 0 0 4px var(--warn-soft); }
+.status-dot--error { background: var(--danger); box-shadow: 0 0 0 4px var(--danger-soft); }
+.status-dot--muted { background: var(--text-faint); box-shadow: 0 0 0 4px var(--hover); }
+
+/* Postęp zapisu: zgłoszenie → decyzja → wydarzenie. */
+.steps { display: flex; gap: 0; margin: 4px 0 2px; }
+.step { flex: 1; text-align: center; font-size: 11px; color: var(--text-faint); position: relative; padding-top: 18px; }
+.step::before { content: ""; position: absolute; top: 4px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); z-index: 1; }
+.step::after { content: ""; position: absolute; top: 8px; left: -50%; width: 100%; height: 2px; background: var(--border-strong); }
+.step:first-child::after { display: none; }
+.step--done { color: var(--text); }
+.step--done::before, .step--done::after { background: var(--ok); }
+.step--now { color: var(--text); font-weight: 600; }
+.step--now::before { background: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+.step--now::after { background: var(--ok); }
+
+.announce { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
+.announce + .announce { margin-top: 18px; }
+.announce__head { font-weight: 600; font-size: 14px; }
+.announce__meta { font-size: 11px; color: var(--text-faint); margin-bottom: 6px; }
+
+/* --- Odznaki --------------------------------------------------------------- */
+
+.medals { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.medal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.medal__img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; background: var(--hover); box-shadow: 0 4px 14px rgb(0 0 0 / 0.18); }
+.medal__name { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.medal__when { font-size: 11px; color: var(--text-faint); }
+.medal--locked .medal__img { filter: grayscale(1) blur(1px); opacity: 0.4; }
+
+.occasion-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.occasion-card img { width: 84px; height: 84px; border-radius: 50%; flex: none; }
+.occasion-card__title { font-weight: 600; font-size: 15px; }
+.occasion-card__text { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+
+
+/* --- Logowanie ------------------------------------------------------------ */
+
+.login__logo { width: 72px; height: 72px; margin: 0 auto 14px; display: block; border-radius: 50%; background: #fff; }
+.login__accounts { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.login__account { justify-content: space-between; width: 100%; }
+.login__account small { color: var(--text-muted); font-weight: 400; }
+
+/* --- Panel Zarządu ---------------------------------------------------------- */
+
+.tabs {
+  display: flex; gap: 4px; box-shadow: inset 0 -1px 0 var(--border); margin-bottom: 16px;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+/* W nagłówku strony zakładki się nie ściskają (na wąskim nagłówek się zawija). */
+.page-head > .tabs { flex: none; max-width: 100%; }
+.tab { padding: 8px 14px; font-size: 13px; color: var(--text-muted); border-bottom: 2px solid transparent; white-space: nowrap; }
+.tab:hover { color: var(--text); }
+.tab--on { color: var(--text); border-bottom-color: var(--ksi); font-weight: 600; }
+/* Niewidoczna pogrubiona kopia etykiety trzyma szerokość — przełączenie nie przesuwa sąsiednich zakładek. */
+.tab[data-label] { display: inline-flex; flex-direction: column; align-items: center; }
+.tab[data-label]::after { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; user-select: none; pointer-events: none; }
+
+.preview-frame { width: 100%; height: 640px; border: 1px solid var(--border); border-radius: var(--radius); background: #eef0f4; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.stat strong { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+
+.thumb { width: 100%; max-width: 280px; border-radius: var(--radius); border: 1px solid var(--border); display: block; }
+.thumb--round { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+
+@media (max-width: 860px) {
+  .hero { padding: 24px 20px; }
+  .hero__title { font-size: 22px; }
+  .ehero__title { font-size: 22px; }
+  .ehero__text { padding: 18px; }
+  .sidebar__section { display: none; }
+  .sidebar__logo { width: 26px; height: 26px; }
+}
+
+/* Na telefonie zapis (główna akcja członka) idzie przed opisem. */
+@media (max-width: 960px) {
+  .elayout > .aside-sticky { order: -1; position: static; }
+}
+
+/* --- Responsywność ------------------------------------------------------- */
+
+/* Tablet i mały laptop: menu samo zwija się do ikon, treść dostaje szerokość. */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .sidebar { --sidebar-w: 60px; }
+  .sidebar__brand { padding: 16px 0; display: grid; place-items: center; }
+  .sidebar__brand-row > div { display: none; }
+  .sidebar__nav { padding: 12px 8px; }
+  .sidebar .navlink { justify-content: center; padding: 9px 0; }
+  .sidebar .navlink__label, .sidebar .navlink__count, .sidebar__section, .sidebar__collapse { display: none; }
+  .sidebar__footer { padding: 10px 8px; }
+}
+
+/* Szeroki monitor: więcej oddechu i większe kafelki. */
+@media (min-width: 1600px) {
+  .content { padding: 28px 40px 48px; }
+  .ecards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .hero { padding: 40px 44px 34px; }
+  .hero__title { font-size: 34px; }
+  .ehero { min-height: 340px; }
+  .elayout { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; }
+  .medals { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .medal__img { width: 120px; height: 120px; }
+}
+@media (min-width: 2200px) {
+  body { font-size: 14px; }
+  .ecards { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .ehero { min-height: 420px; }
+}
+
+/* Telefon: kafelki na całą szerokość, większe cele dotyku. */
+@media (max-width: 520px) {
+  .ecards { grid-template-columns: 1fr; }
+  .medals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .medal__img { width: 84px; height: 84px; }
+  .occasion-card { flex-wrap: wrap; }
+  .occasion-card .btn { width: 100%; justify-content: center; }
+  .grid-tight { grid-template-columns: 1fr; }
+  .hero__stats { gap: 18px; }
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* --- Gość: zaproszenie do logowania ------------------------------------ */
+
+.login-prompt {
+  max-width: 460px;
+  margin: 48px auto;
+  padding: 36px 32px 30px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.login-prompt__mark {
+  width: 72px; height: 72px; margin: 0 auto 16px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: linear-gradient(135deg, var(--night-2), var(--accent));
+  color: rgb(255 255 255 / 0.9); font-family: Georgia, serif; font-size: 38px;
+}
+.login-prompt__title { font-size: 18px; font-weight: 700; }
+.login-prompt__text { color: var(--text-muted); margin: 6px 0 20px; font-size: 14px; }
+.login-prompt--compact { margin: 0; padding: 0; border: none; box-shadow: none; text-align: left; max-width: none; background: none; }
+.login-prompt--compact .login-prompt__title { font-size: 14px; }
+.login-prompt--compact .login-prompt__text { margin: 4px 0 12px; font-size: 13px; }
+
+/* Atrybut hidden wygrywa z display ustawionym przez klasy (np. .form-grid). */
+[hidden] { display: none !important; }
+
+/* --- Okno dialogowe (natywny <dialog>, wzór: „Przyznaj odznakę” w ERC) -- */
+
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(80vh, 720px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.25);
+}
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog::backdrop { background: rgb(10 10 20 / 0.45); }
+.dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.dialog__title { font-size: 14px; font-weight: 600; margin: 0; }
+.dialog__body { padding: 16px; overflow-y: auto; }
+.dialog .form-footer { margin-top: auto; }
+
+@media (prefers-reduced-motion: reduce) { .sidebar .sidebar__nav { transition: none; } }

@@ -1,0 +1,142 @@
+/* ==========================================================================
+   KSI Web Services: dodatki do ksi.css (KSIUJ/design).
+   ksi.css jest kopią 1:1 z repo design; wspólne zmiany idą najpierw tam.
+   Tutaj tylko to, czego brakuje w design systemie, na jego tokenach.
+   ========================================================================== */
+
+/* --- Pola ------------------------------------------------------------------ */
+
+/* ksi.css stylizuje text/email/tel/search; hasło wygląda tak samo. */
+input[type="password"] {
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+/* Pole z niezmiennym początkiem adresu: „personal.ksi.sh/” + slug. */
+.input-prefix {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.input-prefix:focus-within { border-color: var(--ksi); box-shadow: 0 0 0 3px var(--ksi-soft); }
+.input-prefix__text {
+  display: flex;
+  align-items: center;
+  padding: 0 2px 0 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.input-prefix input[type="text"] {
+  border: none;
+  box-shadow: none;
+  padding-left: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.input-prefix input[type="text"]:focus { box-shadow: none; }
+
+/* Ikona w przycisku: ten sam rysunek co w menu, mniejszy. */
+.btn__icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--hover);
+}
+
+/* --- Logowanie ------------------------------------------------------------- */
+
+/* Fasada WMI przy dolnej krawędzi tła, jak w motywie Keycloaka (AGENTS.md §9). */
+.login { position: relative; overflow: hidden; }
+.login::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38vh;
+  background: url("wmi-facade-white.svg") center bottom / auto 100% no-repeat;
+  opacity: 0.07;
+  pointer-events: none;
+}
+.login__card { position: relative; z-index: 1; }
+.login__form { text-align: left; margin-bottom: 16px; }
+.login__note { margin: 0; font-size: 11px; color: var(--text-faint); }
+
+/* --- Strona startowa --------------------------------------------------------- */
+
+.hero__actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+/* Na granatowym hero główny przycisk jest biały, żeby nie zlał się z tłem. */
+.hero .btn--primary { background: #fff; border-color: #fff; color: var(--night); }
+.hero .btn--primary:hover:not(:disabled) { background: rgb(255 255 255 / 0.88); border-color: transparent; }
+.hero .btn:not(.btn--primary) { background: transparent; border-color: rgb(255 255 255 / 0.3); color: #fff; }
+.hero .btn:not(.btn--primary):hover { background: rgb(255 255 255 / 0.08); }
+.hero__url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent-light); }
+
+.howto { counter-reset: howto; }
+.howto__step { counter-increment: howto; }
+.howto__step .card__title::before {
+  content: counter(howto);
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--ksi-soft);
+  color: var(--ksi);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.howto__step p { margin: 0; color: var(--text-muted); }
+
+/* --- Strona strony ------------------------------------------------------------ */
+
+/* Treść po lewej, fakty i wskazówki w kolumnie po prawej. */
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .detail { grid-template-columns: 1fr; } }
+
+.fact__value a { color: var(--ksi); word-break: break-all; }
+.fact__value a:hover { text-decoration: underline; }
+
+.tips { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; color: var(--text-muted); }
+.tips strong { color: var(--text); font-weight: 500; }
+
+.file-input input[type="file"] { cursor: pointer; }
+.file-input input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.file-input input[type="file"]::file-selector-button:hover { background: var(--hover); }
+
+.table__error { color: var(--danger); font-size: 12px; margin-top: 2px; }

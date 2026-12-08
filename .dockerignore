@@ -11,3 +11,4 @@ staticfiles/
 .ruff_cache
 .vscode
 compose*.yml
+tests/

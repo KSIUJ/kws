@@ -1,0 +1,2 @@
+{# Ikona z KSIUJ/design (icons/home.svg). Użycie: include z cls=… #}
+<svg class="{{ cls|default:'navlink__icon' }}" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 10 3.5l7 6"/><path d="M5 8v8.5h10V8"/><path d="M8.5 16.5v-4.5h3v4.5"/></svg>

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site.slug }}{% endblock %}
+{% block topbar_title %}Moje strony{% endblock %}
+{% block topbar_meta %}{{ site.slug }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <div class="breadcrumb"><a href="{% url 'sites:dashboard' %}">Moje strony</a> / {{ site.slug }}</div>
+      <h1 class="page-title">{{ site.slug }}</h1>
+    </div>
+    {% if site.active_deployment %}
+      <span class="inline-action">
+        <a class="btn" href="{{ site.public_url }}" target="_blank" rel="noopener">Otwórz stronę{% include "icons/external.svg" with cls="btn__icon" %}</a>
+      </span>
+    {% endif %}
+  </div>
+
+  <div class="detail">
+    <div class="stack">
+      <form method="post" action="{% url 'sites:upload' site.slug %}" enctype="multipart/form-data" class="card">
+        {% csrf_token %}
+        <div class="card__header"><span class="card__title">Nowa wersja</span></div>
+        <div class="card__body form-grid">
+          <label class="field file-input">
+            <span class="field__label">Archiwum ZIP <span class="field__req">*</span></span>
+            <input type="file" name="archive" accept=".zip,application/zip" required>
+            <span class="field__hint">
+              Zbudowana strona z <code>index.html</code>, np. zawartość katalogu <code>dist/</code>.
+              ZIP do {{ max_upload|filesizeformat }}, po rozpakowaniu do {{ max_site|filesizeformat }}.
+              Tylko pliki statyczne: HTML, CSS, JS, obrazy, fonty, PDF.
+            </span>
+          </label>
+        </div>
+        <div class="form-footer">
+          <span class="form-footer__msg table__sub">Nowa wersja od razu zastąpi obecną.</span>
+          <button type="submit" class="btn btn--primary">Wgraj i opublikuj</button>
+        </div>
+      </form>
+
+      <section class="card">
+        <div class="card__header">
+          <span class="card__title">Wersje</span>
+          <span class="table__sub">{{ deployments|length }} ostatnich</span>
+        </div>
+        {% if deployments %}
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Wersja</th><th>Wgrana</th><th>Stan</th><th>Pliki</th><th></th></tr></thead>
+              <tbody>
+                {% for d in deployments %}
+                  <tr>
+                    <td class="table__primary table__mono" data-label="Wersja">#{{ d.pk }}</td>
+                    <td data-label="Wgrana">
+                      {{ d.created_at|date:"j E Y, H:i" }}
+                      <div class="table__sub">{{ d.created_by.get_username|default:"—" }}</div>
+                    </td>
+                    <td data-label="Stan">
+                      {% if d.pk == site.active_deployment_id %}<span class="badge badge--ok">aktywna</span>
+                      {% elif d.status == "ready" %}<span class="badge badge--muted">dostępna</span>
+                      {% elif d.status == "failed" %}<span class="badge badge--error">odrzucona</span>
+                      {% elif d.status == "processing" %}<span class="badge badge--warn">w trakcie</span>
+                      {% else %}<span class="badge badge--muted">usunięta</span>{% endif %}
+                      {% if d.error %}<div class="table__error">{{ d.error }}</div>{% endif %}
+                    </td>
+                    <td data-label="Pliki">
+                      {% if d.file_count %}{{ d.file_count }}<div class="table__sub">{{ d.size_bytes|filesizeformat }}</div>{% else %}—{% endif %}
+                    </td>
+                    <td class="table__actions">
+                      {% if d.status == "ready" and d.pk != site.active_deployment_id %}
+                        <form method="post" action="{% url 'sites:activate' site.slug d.pk %}">
+                          {% csrf_token %}
+                          <button type="submit" class="btn btn--sm">Przywróć</button>
+                        </form>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty">Nie wgrano jeszcze żadnej wersji. Strona zacznie działać po pierwszym wgraniu.</div>
+        {% endif %}
+      </section>
+    </div>
+
+    <aside class="stack">
+      <section class="card">
+        <div class="card__header"><span class="card__title">Strona</span></div>
+        <div class="card__body facts">
+          <div class="fact">
+            {% include "icons/globe.svg" with cls="fact__icon" %}
+            <div>
+              <div class="fact__label">Adres</div>
+              <div class="fact__value"><a href="{{ site.public_url }}" target="_blank" rel="noopener">{{ site.public_url }}</a></div>
+            </div>
+          </div>
+          <div class="fact">
+            {% include "icons/archive.svg" with cls="fact__icon" %}
+            <div>
+              <div class="fact__label">Aktywna wersja</div>
+              <div class="fact__value">
+                {% if site.active_deployment %}#{{ site.active_deployment.pk }} · {{ site.active_deployment.size_bytes|filesizeformat }}{% else %}—{% endif %}
+              </div>
+            </div>
+          </div>
+          <div class="fact">
+            {% include "icons/user.svg" with cls="fact__icon" %}
+            <div>
+              <div class="fact__label">Właściciel</div>
+              <div class="fact__value">{{ site.owner.get_username }} · od {{ site.created_at|date:"j E Y" }}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header"><span class="card__title">Zanim zbudujesz stronę</span></div>
+        <div class="card__body small">
+          <ul class="tips">
+            <li>
+              <strong>Strona działa pod <code>/{{ site.slug }}/</code>.</strong>
+              Używaj ścieżek względnych (<code>style.css</code>, nie <code>/style.css</code>) albo ustaw ścieżkę bazową:
+              Vite <code>base: "/{{ site.slug }}/"</code>, Astro <code>base: "/{{ site.slug }}"</code>,
+              Hugo <code>baseURL = "{{ site.public_url }}"</code>.
+            </li>
+            <li>
+              <strong>Strona działa w piaskownicy.</strong>
+              JavaScript, formularze i linki działają, ale nie ma ciasteczek, localStorage, IndexedDB
+              ani service workerów. Dzięki temu żadna strona nie odczyta danych innej.
+            </li>
+            <li><strong>Własna strona błędu:</strong> dodaj <code>404.html</code> w głównym katalogu.</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+  </div>
+{% endblock %}

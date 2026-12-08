@@ -1,6 +1,7 @@
 # Środowisko LOKALNE. Działa bez .env:
 #
-#   docker compose up --build                                   # http://127.0.0.1:3000/admin  (admin / admin)
+#   docker compose up --build                                   # http://127.0.0.1:3000/  (admin / admin)
+#                                                               # strony: http://personal.localhost:8080/<slug>/
 #   docker compose -f compose.yml -f compose.debug.yml up --build   # hot reload + debugger
 #
 # Serwer używa compose.prod.yml (COMPOSE_FILE=compose.prod.yml w /opt/kws/.env).
@@ -34,15 +35,32 @@ services:
       DJANGO_SUPERUSER_USERNAME: admin
       DJANGO_SUPERUSER_PASSWORD: admin
       DJANGO_SUPERUSER_EMAIL: admin@localhost
+      KWS_SITES_URL: http://personal.localhost:8080/{slug}/
     # Opcjonalne lokalne nadpisania (np. DJANGO_LOG_LEVEL=DEBUG) w .env.
     env_file:
       - path: .env
         required: false
+    volumes:
+      - sites_data:/app/state/sites
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
       db:
         condition: service_healthy
 
+  # Strony członków: http://personal.localhost:8080/<slug>/ (lokalny odpowiednik personal.ksi.sh).
+  # Tylko odczyt: nginx nie może niczego zmienić w plikach stron.
+  sites:
+    image: nginx:1.29-alpine
+    container_name: kws-sites
+    volumes:
+      - sites_data:/srv/sites:ro
+      - ./nginx/personal.local.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - web
+
 volumes:
   postgres_data:
+  sites_data:

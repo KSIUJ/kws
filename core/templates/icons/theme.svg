@@ -1,0 +1,2 @@
+{# Ikona przełącznika motywu z KSIUJ/design (preview.html). Użycie: include z cls=… #}
+<svg class="{{ cls|default:'navlink__icon' }}" aria-hidden="true" focusable="false" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 3v14"/></svg>
